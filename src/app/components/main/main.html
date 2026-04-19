@@ -1,0 +1,34 @@
+@if (!showRooms) {
+  <div class="hotels-grid">
+    @for (item of allhotels; track $index) {
+      <div class="hotel-card">
+        <img [src]="item.featuredImage" alt="hotel image">
+        <div class="hotel-info">
+          <span>{{item.name}}</span>
+          <button (click)="openRooms(item)" class="rooms-btn">ოთახები →</button>
+        </div>
+      </div>
+    }
+  </div>
+}
+
+@if (showRooms) {
+  <div class="rooms-section">
+    <button class="back-btn" (click)="goBack()">← უკან</button>
+    <h2>{{selectedHotelName}}</h2>
+    <div class="rooms-grid">
+      @for (room of selectedRooms; track $index) {
+        <div class="room-card">
+          <img [src]="room.images[0].source" alt="room image">
+          <div class="room-info">
+            <span class="room-name">{{room.name}}</span>
+            <div class="room-price">
+              <span class="price">€ {{room.pricePerNight}}</span>
+              <span class="per-night">a night</span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+}
